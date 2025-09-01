@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Dashboard</title>
+
+    <!-- plugins:css -->
+    <link rel="stylesheet" href="assets/vendors/mdi/css/materialdesignicons.min.css">
+    <link rel="stylesheet" href="assets/vendors/ti-icons/css/themify-icons.css">
+    <link rel="stylesheet" href="assets/vendors/css/vendor.bundle.base.css">
+    <link rel="stylesheet" href="assets/vendors/font-awesome/css/font-awesome.min.css">
+    <link rel="stylesheet" href="assets/vendors/bootstrap-datepicker/bootstrap-datepicker.min.css">
+    <!-- Layout styles -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="shortcut icon" href="assets/images/favicon.png" />
+  </head>
+  <body>
+    <div class="container-scroller">
+      <!-- Navbar -->
+      <nav class="navbar default-layout-navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+        <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-start">
+          <a class="navbar-brand brand-logo" href="admin.html"><img src="assets/images/logoo.png" alt="logo" /></a>
+          <a class="navbar-brand brand-logo-mini" href="admin.html"><img src="assets/images/logo-mini.png" alt="logo" /></a>
+        </div>
+        <div class="navbar-menu-wrapper d-flex align-items-stretch">
+          <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
+            <span class="mdi mdi-menu"></span>
+          </button>
+          <ul class="navbar-nav navbar-nav-right">
+            <li class="nav-item nav-profile dropdown">
+              <a class="nav-link dropdown-toggle" id="profileDropdown" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                <div class="nav-profile-img">
+                  <img class="profile-image" src="" alt="image">
+                  <span class="availability-status online"></span>
+                </div>
+                <div class="nav-profile-text">
+                  <p class="mb-1 text-black username"></p>
+                </div>
+              </a>
+              <div class="dropdown-menu navbar-dropdown" aria-labelledby="profileDropdown">
+                <a class="dropdown-item" href="../admin/assets/php/signout.php">
+                  <i class="mdi mdi-logout me-2 text-primary"></i> Logout
+                </a>
+              </div>
+            </li>
+          </ul>
+          <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button" data-toggle="offcanvas">
+            <span class="mdi mdi-menu"></span>
+          </button>
+        </div>
+      </nav>
+      <div class="container-fluid page-body-wrapper">
+        <!-- Sidebar -->
+        <nav class="sidebar sidebar-offcanvas" id="sidebar">
+          <ul class="nav">
+            <li class="nav-item nav-profile">
+              <a href="pages/profile/profile.html" class="nav-link">
+                <div class="nav-profile-image">
+                  <img class="profile-image" src="" alt="profile"/>
+                  <span class="login-status online"></span>
+                </div>
+                <div class="nav-profile-text d-flex flex-column">
+                  <span class="font-weight-bold mb-2 username"></span>
+                  <span class="text-secondary text-small jabatan"></span>
+                </div>
+                <i class="mdi mdi-bookmark-check text-success nav-profile-badge"></i>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="super-admin.html">
+                <span class="menu-title">Dashboard</span>
+                <i class="mdi mdi-home menu-icon"></i>
+              </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="collapse" href="#manajemenAkun" aria-expanded="false" aria-controls="manajemenAkun">
+                    <span class="menu-title">Manajemen Akun</span>
+                    <i class="mdi mdi-account-multiple menu-icon"></i>
+                </a>
+                <div class="collapse" id="manajemenAkun">
+                    <ul class="nav flex-column sub-menu">
+                    <li class="nav-item">
+                        <a class="nav-link" href="tambah-akun.html">
+                        <i class="mdi mdi-account-plus me-2"></i> Tambah Akun
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pages/akun/admin_list.html">
+                        <i class="mdi mdi-account-tie me-2"></i> Daftar Admin
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pages/akun/user_list.html">
+                        <i class="mdi mdi-account me-2"></i> Daftar User
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pages/akun/role.html">
+                        <i class="mdi mdi-shield-account me-2"></i> Role & Hak Akses
+                        </a>
+                    </li>
+                    </ul>
+                </div>
+            </li>
+            </ul>
+        </nav>
+        <!-- Content Wrapper -->
+        <div class="main-panel">
+          <div class="content-wrapper">
+          <!-- Tambahkan konten dashboard di sini -->
+           <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <!-- Welcome Banner -->
+                <div class="welcome-banner">
+                    <div class="welcome-text">
+                        <h1>Halo, Super Admin!</h1>
+                        <p>Anda memiliki 8 notifikasi baru, 5 permintaan persetujuan, dan 3 masalah sistem yang perlu diperhatikan.</p>
+                    </div>
+                    <div class="welcome-action">
+                        <button class="btn-view" style="background: rgba(255,255,255,0.2); color: white;">
+                            <i class="fas fa-cog"></i> Pengaturan Sistem
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(30, 75, 123, 0.1); color: var(--primary);">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-value">2,487</div>
+                            <div class="stat-title">Total Pengguna</div>
+                            <div class="stat-trend trend-up">
+                                <i class="fas fa-arrow-up"></i> 12.5% dari bulan lalu
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(0, 217, 126, 0.1); color: var(--success);">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-value">24</div>
+                            <div class="stat-title">Admin Aktif</div>
+                            <div class="stat-trend trend-up">
+                                <i class="fas fa-arrow-up"></i> 2 admin baru
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(230, 55, 87, 0.1); color: var(--danger);">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-value">8</div>
+                            <div class="stat-title">Masalah Sistem</div>
+                            <div class="stat-trend trend-down">
+                                <i class="fas fa-arrow-down"></i> 3 masalah terselesaikan
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(246, 195, 67, 0.1); color: var(--warning);">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-value">97.8%</div>
+                            <div class="stat-title">Uptime Sistem</div>
+                            <div class="stat-trend trend-up">
+                                <i class="fas fa-check-circle"></i> Stabil
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="chart-row">
+                    <div class="chart-card">
+                        <div class="card-header">
+                            <h3>Aktivitas Pengguna</h3>
+                            <div class="card-actions">
+                                <button><i class="fas fa-sync"></i> Refresh</button>
+                                <button><i class="fas fa-download"></i> Export</button>
+                            </div>
+                        </div>
+                        <div class="chart-placeholder">
+                            <i class="fas fa-chart-line fa-2x"></i>
+                            <span> Grafik Aktivitas Pengguna</span>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <div class="card-header">
+                            <h3>Aktivitas Terbaru</h3>
+                            <div class="card-actions">
+                                <button>Lihat Semua</button>
+                            </div>
+                        </div>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-icon" style="background: rgba(44, 123, 229, 0.1); color: var(--secondary);">
+                                    <i class="fas fa-user-plus"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <div class="activity-title">Admin Baru Ditambahkan</div>
+                                    <div class="activity-desc">Andi Setiawan ditambahkan sebagai Administrator</div>
+                                    <div class="activity-time">5 menit yang lalu</div>
+                                </div>
+                            </div>
+                            
+                            <div class="activity-item">
+                                <div class="activity-icon" style="background: rgba(0, 217, 126, 0.1); color: var(--success);">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <div class="activity-title">Perizinan Diperbarui</div>
+                                    <div class="activity-desc">Peran "Support Team" mendapatkan akses baru</div>
+                                    <div class="activity-time">1 jam yang lalu</div>
+                                </div>
+                            </div>
+                            
+                            <div class="activity-item">
+                                <div class="activity-icon" style="background: rgba(230, 55, 87, 0.1); color: var(--danger);">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <div class="activity-title">Peringatan Sistem</div>
+                                    <div class="activity-desc">Server database mengalami peningkatan beban</div>
+                                    <div class="activity-time">2 jam yang lalu</div>
+                                </div>
+                            </div>
+                            
+                            <div class="activity-item">
+                                <div class="activity-icon" style="background: rgba(246, 195, 67, 0.1); color: var(--warning);">
+                                    <i class="fas fa-cog"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <div class="activity-title">Pembaruan Sistem</div>
+                                    <div class="activity-desc">Versi 2.5.1 berhasil di-deploy</div>
+                                    <div class="activity-time">5 jam yang lalu</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tables Row -->
+                <div class="tables-row">
+                    <div class="table-card">
+                        <div class="card-header">
+                            <h3>Admin Terbaru</h3>
+                            <div class="card-actions">
+                                <button>Lihat Semua</button>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Admin</th>
+                                        <th>Peran</th>
+                                        <th>Tanggal Bergabung</th>
+                                        <th>Status</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="user-info">
+                                                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Admin">
+                                                <div>
+                                                    <div>Siti Rahayu</div>
+                                                    <div style="font-size: 13px; color: var(--gray);">siti.rahayu@company.com</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>Super Admin</td>
+                                        <td>02 Jul 2025</td>
+                                        <td><span class="status-badge status-active">Aktif</span></td>
+                                        <td><button class="btn-view">Kelola</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="user-info">
+                                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Admin">
+                                                <div>
+                                                    <div>Budi Santoso</div>
+                                                    <div style="font-size: 13px; color: var(--gray);">budi.santoso@company.com</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>Administrator</td>
+                                        <td>01 Jul 2025</td>
+                                        <td><span class="status-badge status-active">Aktif</span></td>
+                                        <td><button class="btn-view">Kelola</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="user-info">
+                                                <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Admin">
+                                                <div>
+                                                    <div>Dewi Anggraini</div>
+                                                    <div style="font-size: 13px; color: var(--gray);">dewi.anggraini@company.com</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>Support Manager</td>
+                                        <td>28 Jun 2025</td>
+                                        <td><span class="status-badge status-pending">Menunggu</span></td>
+                                        <td><button class="btn-view">Kelola</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="user-info">
+                                                <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Admin">
+                                                <div>
+                                                    <div>Andi Wijaya</div>
+                                                    <div style="font-size: 13px; color: var(--gray);">andi.wijaya@company.com</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>System Analyst</td>
+                                        <td>25 Jun 2025</td>
+                                        <td><span class="status-badge status-inactive">Nonaktif</span></td>
+                                        <td><button class="btn-view">Kelola</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="table-card">
+                        <div class="card-header">
+                            <h3>Log Sistem Terbaru</h3>
+                            <div class="card-actions">
+                                <button>Lihat Semua</button>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Waktu</th>
+                                        <th>Aktivitas</th>
+                                        <th>Pengguna</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>02 Jul, 10:25</td>
+                                        <td>Perubahan perizinan peran</td>
+                                        <td>Super Admin</td>
+                                        <td><span class="status-badge status-success">Berhasil</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>02 Jul, 09:45</td>
+                                        <td>Pembaruan konfigurasi sistem</td>
+                                        <td>System Admin</td>
+                                        <td><span class="status-badge status-success">Berhasil</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>02 Jul, 08:30</td>
+                                        <td>Penambahan admin baru</td>
+                                        <td>Super Admin</td>
+                                        <td><span class="status-badge status-success">Berhasil</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>01 Jul, 22:15</td>
+                                        <td>Percobaan akses tidak sah</td>
+                                        <td>Unknown (192.168.1.25)</td>
+                                        <td><span class="status-badge status-danger">Diblokir</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>01 Jul, 18:40</td>
+                                        <td>Backup database</td>
+                                        <td>System Admin</td>
+                                        <td><span class="status-badge status-success">Berhasil</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            
+
+                <!-- Footer -->
+                <footer class="footer">
+                    <div class="d-sm-flex justify-content-center justify-content-sm-between">
+                    <span class="text-muted text-center text-sm-left d-block d-sm-inline-block">
+                        © 2025 <a href="#" target="_blank">IT Internship Team KAI WISATA</a>. All rights reserved.
+                    </span>
+                    <span class="float-none float-sm-right d-block mt-1 mt-sm-0 text-center">
+                        Dibuat dengan <i class="mdi mdi-heart text-danger"></i> Developed by NaCeh
+                    </span>
+                    </div>
+                </footer>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/vendors/js/vendor.bundle.base.js"></script>
+    <script src="assets/vendors/chart.js/chart.umd.js"></script>
+    <script src="assets/vendors/bootstrap-datepicker/bootstrap-datepicker.min.js"></script>
+    <script src="assets/js/off-canvas.js"></script>
+    <script src="assets/js/misc.js"></script>
+    <script src="assets/js/todolist.js"></script>
+    <script src="assets/js/jquery.cookie.js"></script>
+    <script src="assets/js/profile.js"></script>
+    <script src="assets/js/dashboard-sa.js"></script>
+    <script src="assets/js/session_check.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="your-dashboard-script.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+  </body>
+</html>

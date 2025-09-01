@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Permintaan Baru</title>
+    <!-- plugins:css -->
+    <link rel="stylesheet" href="../../assets/vendors/mdi/css/materialdesignicons.min.css">
+    <link rel="stylesheet" href="../../assets/vendors/ti-icons/css/themify-icons.css">
+    <link rel="stylesheet" href="../../assets/vendors/css/vendor.bundle.base.css">
+    <link rel="stylesheet" href="../../assets/vendors/font-awesome/css/font-awesome.min.css">
+    <!-- endinject -->
+    <!-- Plugin css for this page -->
+    <link rel="stylesheet" href="../../assets/vendors/font-awesome/css/font-awesome.min.css" />
+    <link rel="stylesheet" href="../../assets/vendors/bootstrap-datepicker/bootstrap-datepicker.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Select2 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <!-- End plugin css for this page -->
+    <!-- inject:css -->
+    <!-- endinject -->
+    <!-- Layout styles -->
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <!-- End layout styles -->
+    <link rel="shortcut icon" href="../../assets/images/favicon.png" />
+  </head>
+  <body>
+    <div class="container-scroller">
+      <!-- partial:partials/_navbar.html -->
+      <nav class="navbar default-layout-navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+        <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-start">
+          <a class="navbar-brand brand-logo" href="user.html"><img src="../../assets/images/logoo.png" alt="logo" /></a>
+          <a class="navbar-brand brand-logo-mini" href="user.html"><img src="../../assets/images/logo-mini.png" alt="logo" /></a>
+        </div>
+        <div class="navbar-menu-wrapper d-flex align-items-stretch">
+          <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
+            <span class="mdi mdi-menu"></span>
+          </button>
+          <ul class="navbar-nav navbar-nav-right">
+            <li class="nav-item nav-profile dropdown">
+              <a class="nav-link dropdown-toggle" id="profileDropdown" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                <div class="nav-profile-img">
+                    <img  class="profile-image" src="" alt="image">
+                  <span class="availability-status online"></span>
+                </div>
+                <div class="nav-profile-text">
+                  <p class="mb-1 text-black username"></p> <!--username-->
+                </div>
+              </a>
+              <div class="dropdown-menu navbar-dropdown" aria-labelledby="profileDropdown">
+                <a class="dropdown-item" href="../../assets/php/logout.php">
+                  <i class="mdi mdi-logout me-2 text-primary"></i> Logout </a>
+              </div>
+            </li>
+          </ul>
+          <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button" data-toggle="offcanvas">
+            <span class="mdi mdi-menu"></span>
+          </button>
+        </div>
+      </nav>
+      <!-- partial -->
+      <div class="container-fluid page-body-wrapper">
+        <!-- partial:partials/_sidebar.html -->
+        <nav class="sidebar sidebar-offcanvas" id="sidebar">
+          <ul class="nav">
+            <li class="nav-item nav-profile">
+              <a href="../profile/profile.html" class="nav-link">
+                <div class="nav-profile-image">
+                    <img class="profile-image" src="" alt="profile" />
+                  <span class="login-status online"></span>
+                  <!--change to offline or busy as needed-->
+                </div>
+                <div class="nav-profile-text">
+                  <span class="font-weight-bold mb-2 username"></span> <!--NAMA ubah otomatis pake php-->
+                </div>
+                <i class="mdi mdi-bookmark-check text-success nav-profile-badge"></i>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../../user.html">
+                <span class="menu-title">Dashboard</span>
+                <i class="mdi mdi-home menu-icon"></i>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../../pages/newreq/newreq.html">
+                <span class="menu-title">Permintaan Baru</span>
+                <i class="mdi mdi-plus-circle menu-icon"></i>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../../pages/history/history.html">
+                <span class="menu-title">Riwayat Permintaan</span>
+                <i class="mdi mdi-history menu-icon"></i>
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <!-- partial -->
+        <div class="main-panel">
+          <div class="content-wrapper">
+            <div class="page-header">
+              <div class="card">
+                <div class="card-body">
+                  <h4 class="card-title" id="formTitle">Form IT Service Request – KaWisata</h4>
+                  <form id="formPermintaanIT" action="../../../user/assets/php/newreq.php" method="POST" enctype="multipart/form-data">
+                    <!-- Hidden field untuk mode edit -->
+                    <input type="hidden" id="requestId" name="requestId" value="">
+                    <input type="hidden" id="formMode" name="formMode" value="new">
+                    
+                    <!-- Step Indicator -->
+                    <div class="d-flex justify-content-between align-items-center mb-4 position-relative">
+                      <div class="step active">
+                        <div class="step-number bg-light text-white">1</div>
+                        <div class="step-title small mt-1 fw-light">Jenis Layanan</div>
+                      </div>
+                      <div class="step">
+                        <div class="step-number bg-light text-secondary">2</div>
+                        <div class="step-title small mt-1">Rincian</div>
+                      </div>
+                      <div class="step">
+                        <div class="step-number bg-light text-secondary">3</div>
+                        <div class="step-title small mt-1">Konfirmasi</div>
+                      </div>
+                      <div class="progress position-absolute w-100" style="height: 2px; top: 15px; z-index: -1;">
+                        <div class="progress-bar bg-primary" style="width: 33%;"></div>
+                      </div>
+                    </div>
+                
+                    <!-- Step 1: Jenis Layanan -->
+                    <div class="step-content" id="step1">
+                      <h6 class="fw-semibold mb-4 text-primary">Pilih Salah Satu Layanan IT Sesuai Kebutuhan</h6>
+                      <div class="row g-3">
+                        <!-- Network Card -->
+                        <div class="col-md-6">
+                          <div class="card card-hover h-100 border-0 shadow-sm">
+                            <div class="card-body">
+                              <div class="d-flex align-items-center mb-3">
+                                <div class="bg-primary bg-opacity-10 p-2 rounded me-2">
+                                  <i class="mdi mdi-lan text-primary fs-4"></i>
+                                </div>
+                                <h6 class="mb-0 fw-semibold">Network</h6>
+                              </div>
+                              <select id="kategori_network" name="kategori_network" class="form-select select2-custom" multiple="multiple">
+                                <option value="network_1">Koneksi WiFi (Permintaan/perbaikan jaringan nirkabel)</option>
+                                <option value="network_2">Koneksi LAN (Kabel jaringan lokal)</option>
+                                <option value="network_3">Koneksi Printer (Akses printer melalui jaringan)</option>
+                                <option value="network_4">Koneksi VPN (Virtual Private Network)</option>
+                                <option value="network_5">Koneksi ke Server/Cloud (File sharing dan akses cloud internal)</option>
+                              </select>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Software Card -->
+                        <div class="col-md-6">
+                          <div class="card card-hover h-100 border-0 shadow-sm">
+                            <div class="card-body">
+                              <div class="d-flex align-items-center mb-3">
+                                <div class="bg-success bg-opacity-10 p-2 rounded me-2">
+                                  <i class="mdi mdi-application text-success fs-4"></i>
+                                </div>
+                                <h6 class="mb-0 fw-semibold">Software</h6>
+                              </div>
+                              <select id="kategori_software" name="kategori_software" class="form-select select2-custom" multiple="multiple">
+                                <option value="software_1">Pembuatan Akun (Email, VPN, RTS, App Lounge)</option>
+                                <option value="software_2">Reset Password (Email, VPN, RTS, SAP)</option>
+                                <option value="software_3">Join/Leave Milis, Group Email, Cloud</option>
+                                <option value="software_4">Instalasi Software / Aplikasi / Printer</option>
+                                <option value="software_5">Instal Ulang OS / Reset ke Default</option>
+                                <option value="software_6">Gangguan Aplikasi (Crash, Error)</option>
+                                <option value="software_7">Setting Email (Outlook, Mobile, dll)</option>
+                                <option value="software_8">Setting VPN (Koneksi jaringan internal)</option>
+                              </select>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Hardware Card -->
+                        <div class="col-md-6">
+                          <div class="card card-hover h-100 border-0 shadow-sm">
+                            <div class="card-body">
+                              <div class="d-flex align-items-center mb-3">
+                                <div class="bg-warning bg-opacity-10 p-2 rounded me-2">
+                                  <i class="mdi mdi-desktop-classic text-warning fs-4"></i>
+                                </div>
+                                <h6 class="mb-0 fw-semibold">Hardware</h6>
+                              </div>
+                              <select id="kategori_hardware" name="kategori_hardware" class="form-select select2-custom" multiple="multiple">
+                                <option value="hardware_1">Perbaikan Perangkat (Laptop, PC, Printer)</option>
+                                <option value="hardware_2">Penggantian Sparepart (Keyboard, RAM, SSD, dll)</option>
+                                <option value="hardware_3">Penambahan Sparepart (RAM, HDD tambahan, dll)</option>
+                                <option value="hardware_4">Pengecekan Kerusakan Laptop/PC</option>
+                              </select>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Technical Support Card -->
+                        <div class="col-md-6">
+                          <div class="card card-hover h-100 border-0 shadow-sm">
+                            <div class="card-body">
+                              <div class="d-flex align-items-center mb-3">
+                                <div class="bg-info bg-opacity-10 p-2 rounded me-2">
+                                  <i class="mdi mdi-headset text-info fs-4"></i>
+                                </div>
+                                <h6 class="mb-0 fw-semibold">Support Teknis</h6>
+                              </div>
+                              <select id="kategori_teknis" name="kategori_teknis" class="form-select select2-custom" multiple="multiple">
+                                <option value="teknis_1">Permintaan Spesifikasi Teknis & RAB (Perencanaan pengadaan)</option>
+                                <option value="teknis_2">Dukungan Teknis untuk Kegiatan Khusus (Event, presentasi, dll)</option>
+                                <option value="teknis_3">Permintaan Livret Aset / Inventaris IT</option>
+                                <option value="teknis_4">Permintaan Link Meeting Zoom</option>
+                                <option value="teknis_5">Permintaan Rekaman Zoom (Penyimpanan Cloud)</option>
+                                <option value="teknis_6">Migrasi Data (Pindah laptop, backup data)</option>
+                                <option value="teknis_7">Lost & Found (Laporan kehilangan/perangkat tertinggal)</option>
+                                <option value="teknis_8">Lainnya</option>
+                              </select>
+                              <input type="text" id="inputLainnyaTeknis" class="form-control mt-2 d-none" placeholder="Tulis layanan lainnya...">
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+              
+                    <!-- Step 2: Rincian Permintaan -->
+                    <div class="step-content d-none" id="step2">
+                      <h6 class="fw-semibold mb-3 text-primary">Rincian Permintaan</h6>
+                      <div class="row g-3">
+                        <div class="col-md-6">
+                          <div class="form-floating">
+                            <input type="text" class="form-control" id="merk" name="merk" placeholder=" " required>
+                            <label for="merk">Informasi Perangkat</label>
+                            <small class="text-muted">Merek/Tipe/No. Serial/No. Aset</small>
+                          </div>
+                        </div>
+                        <div class="col-md-6">
+                          <div class="form-floating">
+                            <input type="text" class="form-control" id="lokasi" name="lokasi" placeholder=" " required>
+                            <label for="lokasi">Lokasi Perangkat</label>
+                            <small class="text-muted">Gedung/Lantai/Ruangan</small>
+                          </div>
+                        </div>
+                        <div class="col-12">
+                          <div class="form-floating">
+                            <textarea class="form-control" id="detail" name="detail" placeholder=" " style="height: 120px" required></textarea>
+                            <label for="detail">Detail & Alasan Permintaan</label>
+                            <small class="text-muted">
+                              Mohon jelaskan secara rinci permintaan Anda. Sertakan:
+                              - Nama aplikasi (jika berkaitan dengan software atau layanan digital),
+                              - Jenis perangkat yang digunakan (contoh: laptop, printer, dll),
+                              - Tanggal dan waktu kejadian atau waktu layanan dibutuhkan (jika ada).
+                            </small>
+                            <div id="detailWarning" class="text-danger mt-1"></div>
+                            <div class="text-end text-muted"><small id="charCount">0 / 300 karakter</small></div>
+                          </div>
+                        </div>
+                        <!-- upload foto bukti -->
+                        <div class="form-group" id="fotoField">
+                          <label for="foto_bukti">Upload Foto Bukti</label>
+                          <input type="file" id="foto_bukti" name="foto_bukti" class="form-control" accept="image/*">
+                          <small id="fotoNote" class="form-text text-muted">Unggah foto hanya jika diperlukan sesuai kategori layanan.</small>
+                        </div>
+                      </div>
+                    </div>
+              
+                    <!-- Step 3: Konfirmasi -->
+                    <div class="step-content d-none" id="step3">
+                      <h6 class="fw-semibold mb-3 text-primary">Konfirmasi Permintaan</h6>
+                      <div class="card border-0 shadow-sm mb-3">
+                        <div class="card-body">
+                          <div class="row">
+                            <div class="col-md-4">
+                              <p class="d-flex mb-2">
+                                <span class="fw-semibold me-2" style="min-width: 120px;">Jenis Layanan:</span>
+                                <span id="konfirmasiJenis">-</span>
+                              </p>
+                              <p class="d-flex mb-2">
+                                <span class="fw-semibold me-2" style="min-width: 120px;">Perangkat:</span>
+                                <span id="konfirmasiPerangkat">-</span>
+                              </p>
+                            </div>
+                            <div class="col-md-6">
+                              <p class="d-flex mb-2">
+                                <span class="fw-semibold me-2" style="min-width: 120px;">Lokasi:</span>
+                                <span id="konfirmasiLokasi">-</span>
+                              </p>
+                            </div>
+                          </div>
+                          <hr class="my-2">
+                          <p class="fw-semibold mb-1">Detail & Alasan Permintaan:</p>
+                          <p id="konfirmasiDetail" class="text-muted mb-2">-</p>
+                          <!-- Tambahan: Foto Bukti -->
+                          <p class="fw-semibold mb-1" id="fotoBuktiSection">Foto Bukti:</p>
+                          <div id="previewContainer">
+                            <img id="previewImage" src="#" alt="Foto bukti" class="img-thumbnail" style="max-width: 150px; cursor: zoom-in;" data-bs-toggle="modal" data-bs-target="#imageModal">
+                          </div>
+                        </div>
+                      </div>
+                      <!-- Modal untuk tampilan besar gambar -->
+                      <div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered modal-md" style="max-width: 750px;">
+                          <div class="modal-content">
+                            <div class="modal-body p-0">
+                              <img id="modalImage" src="#" alt="Preview Besar" class="img-fluid w-100">
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="alert alert-info border-0 bg-light">
+                        <i class="mdi mdi-information-outline me-2"></i>
+                        Permintaan Anda akan diproses pada hari kerja dan dikerjakan berdasarkan urutan permintaan yang masuk. Waktu pengerjaan dapat berbeda-beda tergantung tingkat kompleksitas dan antrian layanan.
+                      </div>
+                    </div>
+              
+                    <!-- Navigation -->
+                    <div class="d-flex justify-content-between mt-4 pt-3 border-top">
+                      <button type="button" class="btn btn-secondary rounded-pill px-4" id="btnKembali" disabled>
+                        <i class="mdi mdi-arrow-left me-1"></i> Kembali
+                      </button>
+                      <button type="button" id="btnReset" class="btn btn-outline-danger rounded-pill px-2 ">
+                        <i class="mdi mdi-sync me-1"></i> Reset Permintaan
+                      </button>
+                      <button type="button" class="btn btn-primary rounded-pill px-4" id="btnLanjut">
+                        Lanjut <i class="mdi mdi-arrow-right ms-1"></i>
+                      </button>
+                      <button type="submit" class="btn btn-success rounded-pill px-4 d-none" id="btnKirim">
+                        <i class="mdi mdi-send me-1"></i> Kirim Permintaan
+                      </button>
+                      <button type="button" class="btn btn-warning rounded-pill px-4 d-none" id="btnSimpanPerubahan">
+                        <i class="mdi mdi-content-save me-1"></i> Simpan Perubahan
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            <!-- Modal Konfirmasi Reset -->
+            <div class="modal fade" id="resetConfirmModal" tabindex="-1" aria-labelledby="resetConfirmLabel" aria-hidden="true">
+              <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content shadow">
+                  <div class="modal-header">
+                    <h5 class="modal-title" id="resetConfirmLabel">Konfirmasi Reset</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                  </div>
+                  <div class="modal-body">
+                    Yakin ingin mengatur ulang seluruh permintaan? Semua data yang sudah diisi akan dihapus.
+                  </div>
+                  <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-danger" id="confirmResetBtn">Ya, Reset</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Toast Notification -->
+            <div id="toast" class="toast align-items-center text-white bg-primary position-fixed bottom-0 end-0 m-3" role="alert" aria-live="assertive" aria-atomic="true">
+              <div class="d-flex">
+                <div class="toast-body" id="toast-message"></div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+              </div>
+            </div>
+
+            <!-- Modal Error -->
+            <div class="modal fade" id="errorModal" data-bs-backdrop="static" tabindex="-1" aria-hidden="true">
+              <div class="modal-dialog">
+                <div class="modal-content">
+                  <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title">Error</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                  </div>
+                  <div class="modal-body" id="errorModalBody"></div>
+                  <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-danger rounded-pill px-4" data-bs-dismiss="modal">Tutup</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- content-wrapper ends -->
+          <!-- partial:partials/_footer.html -->
+          <footer class="footer">
+            <div class="d-sm-flex justify-content-center justify-content-sm-between">
+              <span class="text-muted text-center text-sm-left d-block d-sm-inline-block">
+                © 2025 <a href="#" target="_blank">IT Internship Team KAI WISATA</a>. All rights reserved.
+              </span>
+              <span class="float-none float-sm-right d-block mt-1 mt-sm-0 text-center">
+                Dibuat dengan <i class="mdi mdi-heart text-danger"></i> Developed by NaCeh
+              </span>
+            </div>
+          </footer>
+          <!-- partial -->
+        </div>
+        <!-- main-panel ends -->
+      </div>
+      <!-- page-body-wrapper ends -->
+    </div>
+    <!-- container-scroller -->
+    <!-- plugins:js -->
+    <script src="../../assets/vendors/js/vendor.bundle.base.js"></script>
+    <!-- endinject -->
+    <!-- Plugin js for this page -->
+    <script src="../../assets/vendors/chart.js/chart.umd.js"></script>
+    <script src="../../assets/vendors/bootstrap-datepicker/bootstrap-datepicker.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+      <!-- Select2 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <!-- End plugin js for this page -->
+    <!-- inject:js -->
+    <script src="../../assets/js/off-canvas.js"></script>
+    <script src="../../assets/js/misc.js"></script>
+    <script src="../../assets/js/settings.js"></script>
+    <script src="../../assets/js/todolist.js"></script>
+    <script src="../../assets/js/jquery.cookie.js"></script>
+    <script src="../../assets/js/profile.js"></script>
+    <script src="../../assets/js/newreq.js"></script>
+    <script src="../../assets/js/session_check.js"></script>
+    <!-- endinject -->
+    <!-- Custom js for this page -->
+  </body>
+</html>

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Service Request</title>
+    <!-- plugins:css -->
+    <link rel="stylesheet" href="../../assets/vendors/mdi/css/materialdesignicons.min.css">
+    <link rel="stylesheet" href="../../assets/vendors/ti-icons/css/themify-icons.css">
+    <link rel="stylesheet" href="../../assets/vendors/css/vendor.bundle.base.css">
+    <link rel="stylesheet" href="../../assets/vendors/font-awesome/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- endinject -->
+    <!-- Plugin css for this page -->
+    <!-- End plugin css for this page -->
+    <!-- inject:css -->
+    <!-- endinject -->
+    <!-- Layout styles -->
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <!-- End layout styles -->
+    <link rel="shortcut icon" href="../../assets/images/favicon.png" />
+  </head>
+  <body>
+    <div class="container-scroller">
+      <!-- partial:../../partials/_navbar.html -->
+      <nav class="navbar default-layout-navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+        <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-start">
+          <a class="navbar-brand brand-logo" href="../../admin.html"><img src="../../assets/images/logoo.png" alt="logo" /></a>
+          <a class="navbar-brand brand-logo-mini" href="../../admin.html"><img src="../../assets/images/logo-mini.png" alt="logo" /></a>
+        </div>
+        <div class="navbar-menu-wrapper d-flex align-items-stretch">
+          <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
+            <span class="mdi mdi-menu"></span>
+          </button>
+          <ul class="navbar-nav navbar-nav-right">
+            <li class="nav-item nav-profile dropdown">
+              <a class="nav-link dropdown-toggle" id="profileDropdown" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                <div class="nav-profile-img">
+                  <img  class="profile-image" src="" alt="image">
+                  <span class="availability-status online"></span>
+                </div>
+                <div class="nav-profile-text">
+                  <p class="mb-1 text-black username"></p>
+                </div>
+              </a>
+              <div class="dropdown-menu navbar-dropdown" aria-labelledby="profileDropdown">
+                <a class="dropdown-item" href="../../assets/php/signout.php">
+                  <i class="mdi mdi-logout me-2 text-primary"></i> Signout </a>
+              </div>
+            </li>
+          </ul>
+          <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button" data-toggle="offcanvas">
+            <span class="mdi mdi-menu"></span>
+          </button>
+        </div>
+      </nav>
+      <!-- partial -->
+      <div class="container-fluid page-body-wrapper">
+        <!-- partial:../../partials/_sidebar.html -->
+        <nav class="sidebar sidebar-offcanvas" id="sidebar">
+          <ul class="nav">
+            <li class="nav-item nav-profile">
+              <a href="../../pages/profile/profile.html" class="nav-link">
+                <div class="nav-profile-image">
+                  <img  class="profile-image" src="" alt="profile" />
+                  <span class="login-status online"></span>
+                  <!--change to offline or busy as needed-->
+                </div>
+                <div class="nav-profile-text">
+                  <span class="font-weight-bold mb-2 username"></span> <!--NAMA ubah otomatis pake php-->
+                </div>
+                <i class="mdi mdi-bookmark-check text-success nav-profile-badge"></i>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../../admin.html">
+                <span class="menu-title">Dashboard</span>
+                <i class="mdi mdi-home menu-icon"></i>
+              </a>
+            </li>
+              <!--li class="nav-item">
+                <a class="nav-link" href="../../pages/approval/approval.html">
+                  <span class="menu-title">Approval</span>
+                  <i class="mdi mdi-checkbox-marked-circle-outline menu-icon"></i>
+                </a>
+              </li-->
+            <li class="nav-item">
+              <a class="nav-link" href="../../pages/request/request.html">
+                  <span class="menu-title">Layanan</span>
+                  <i class="mdi mdi-tools menu-icon"></i>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../../pages/report/report.html">
+                <span class="menu-title">Laporan</span>
+                <i class="mdi mdi-file-chart menu-icon"></i>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" data-bs-toggle="collapse" href="#forms" aria-expanded="false" aria-controls="forms">
+                <span class="menu-title">Kelola Data</span>
+                <i class="mdi mdi-tools menu-icon"></i>
+              </a>
+              <div class="collapse" id="forms">
+                <ul class="nav flex-column sub-menu">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../../pages/kelola-data/data-pegawai.html">Data Pegawai</a>
+                  </li>
+                </ul>
+                <ul class="nav flex-column sub-menu">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../../pages/kelola-data/data-unit.html">Data Unit</a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../../pages/settings/settings.html">
+                <span class="menu-title">Pengaturan</span>
+                <i class="mdi mdi-cog menu-icon"></i>
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <!-- partial -->
+        <div class="main-panel">
+          <div class="content-wrapper">
+            <div class="row">
+              <div class="col-lg-12 grid-margin stretch-card">
+                <div class="card">
+                  <div class="card-body">
+                    <h4 class="card-title">Service Request</h4>
+                    <!-- Filter -->
+                    <div class="filters">
+                      <input type="text" id="searchFilter" placeholder="Cari request..." class="d-flex align-items-center shadow-sm px-3 py-2 rounded-pill">
+                      <input type="date" id="dateFilter" class="d-flex align-items-center shadow-sm px-3 py-2 rounded-pill">
+                      <select id="statusFilter" class="d-flex align-items-center shadow-sm px-3 py-2 rounded-pill">
+                        <option value="">Semua Status</option>
+                        <option value="complete">Complete</option>
+                        <option value="in-progress">In-Progress</option>
+                        <option value="pending">Pending</option>
+                        <option value="cancel">Cancel</option>
+                      </select>
+                      <!--button id="exportBtn" class="btn bg-primary d-flex align-items-center shadow-sm px-3 py-2 rounded-pill">
+                        Export To Excel
+                      </button-->
+                    </div>
+
+                    <!-- Table Req-->
+                    <div class="table-container">
+                      <!-- Request Table -->
+                      <table class="requestTable" id="requestTable">
+                        <thead>
+                          <tr>
+                            <th class="nowrap">No</th>
+                            <th class="nowrap">Tanggal</th>
+                            <th class="nowrap">Tiket</th>
+                            <th class="nowrap">User</th>
+                            <th class="nowrap">Unit</th>
+                            <th class="nowrap">Kategori</th>
+                            <th class="nowrap">Status</th>
+                            <th class="nowrap">Action</th>
+                            <th class="nowrap">Detail</th>
+                          </tr>
+                        </thead>
+                        <tbody id="requestTableBody">
+                          <!-- Data akan dimuat lewat JS -->
+                        </tbody>
+                      </table>
+                      <!-- Pagination Controls -->
+                      <div id="paginationControls" style="margin-top: 1rem;"></div>
+                    </div>
+                  </div>
+
+                  <!-- Modal Detail -->
+                  <div class="modal fade" id="detailModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+
+                      <div class="modal-content">
+                        <div class="modal-header">
+                          <h5 class="modal-title fw-normal" id="detailModal">
+                            <i class="fas fa-ticket-alt me-2"></i>Detail Permintaan #
+                            <span id="modalTicketNumber"></span>
+                          </h5>
+                          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                          <span id="modalRequestId" style="display:none;"></span>
+                        </div>
+                        <div class="modal-body">
+                          <div class="container-fluid">
+                            <div id="modalRequestDataId" data-id="" hidden></div>
+                            <!-- Informasi Utama -->
+                            <div class="row mb-4">
+                              <div class="col-md-6 mb-3 mb-md-0">
+                                <div class="d-flex align-items-center mb-2">
+                                  <i class="far fa-calendar-alt me-2 text-muted"></i>
+                                  <div>
+                                    <small class="text-muted">Tanggal</small>
+                                    <div id="modalDate" class="fw-normal">-</div>
+                                  </div>
+                                </div>
+                                
+                                <div class="d-flex align-items-center mb-2">
+                                  <i class="far fa-user me-2 text-muted"></i>
+                                  <div>
+                                    <small class="text-muted">User</small>
+                                    <div id="modalUser" class="fw-normal">-</div>
+                                  </div>
+                                </div>
+                              </div>
+                              
+                              <div class="col-md-6">
+                                <div class="d-flex align-items-center mb-2">
+                                  <i class="fas fa-building me-2 text-muted"></i>
+                                  <div>
+                                    <small class="text-muted">Unit</small>
+                                    <div id="modalUnit" class="fw-normal">-</div>
+                                  </div>
+                                </div>
+                                
+                                <div class="d-flex align-items-center">
+                                  <i class="fas fa-mobile-alt me-2 text-muted"></i>
+                                  <div>
+                                    <small class="text-muted">No. HP</small>
+                                    <div id="modalPhone" class="fw-normal">-</div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            
+                            <!-- Garis pemisah -->
+                            <hr class="my-3">
+                            
+                            <!-- Kategori -->
+                            <div class="row">
+                              <div class="col-md-6 mb-3 mb-md-0">
+                                <h6 class="fw-normal mb-3">
+                                  <i class="fas fa-tags me-2 text-muted"></i>Kategori Permintaan
+                                </h6>
+                                <div id="modalCategories" class="ps-4">
+                                  <!-- Kategori akan diisi oleh JS -->
+                                </div>
+                              </div>
+                              
+                              <!-- Status -->
+                              <div class="col-md-6 mb-3 mb-md-0">
+                                <h6 class="fw-normal mb-3">
+                                  <i class="fas fa-info-circle me-2 text-muted"></i>Status
+                                </h6>
+                                <div class="ps-4">
+                                  <span id="modalStatus" class="status-pill">-</span>
+                                </div>
+                              </div>
+                            </div>
+
+                            <!-- Garis pemisah -->
+                            <hr class="my-3">
+                            
+                            <!-- Deskripsi dan Lokasi Perangkat -->
+                            <div class="row">
+                              <div class="col-md-6 mb-3 mb-md-0">
+                                <h6 class="fw-normal mb-3">
+                                  <i class="far fa-file-alt me-2 text-muted"></i>Deskripsi
+                                </h6>
+                                <div class="ps-4">
+                                  <p id="modalDetail" class="mb-0 text-justify">-</p>
+                                </div>
+                              </div>
+                              
+                              <div class="col-md-6">
+                                <h6 class="fw-normal mb-3">
+                                  <i class="fas fa-map-marker-alt me-2 text-muted"></i>Lokasi Perangkat
+                                </h6>
+                                <div class="ps-4">
+                                  <p id="modalLocation" class="mb-0 text-justify">-</p>
+                                </div>
+                              </div>
+                            </div>
+
+                            <!-- Garis pemisah -->
+                            <hr class="my-3">
+
+                            <!-- Foto Bukti -->
+                            <div class="row">
+                              <h6 class="fw-normal mb-3">
+                                <i class="far fa-question-circle me-2 text-muted"></i>Bukti Foto
+                              </h6>
+                              <div id="modalPhotoContainer" class="ps-4">
+                                <div class="text-center py-3 bg-light rounded" id="modalPhotoEmpty">
+                                  <i class="far fa-image fa-2x text-muted mb-2"></i>
+                                  <p class="text-muted mb-0">Tidak ada foto bukti</p>
+                                </div>
+                                <img id="modalPhoto" src="" alt="Bukti foto permintaan" class="img-fluid rounded shadow-sm d-none" style="max-height: 300px; width: auto;">
+                                <div class="mt-2 small text-muted" id="photoTimestamp"></div>
+                              </div>
+                            </div>
+
+                            <!-- Garis pemisah -->
+                            <hr class="my-3">
+
+                            <!-- Log Perubahan Status -->
+                            <div class="row">
+                              <h6 class="fw-normal mb-3">
+                                <i class="fas fa-history me-2 text-muted"></i>Riwayat Perubahan Status
+                              </h6>
+                              <div class="ps-4" id="modalLogContainer">
+                                <p class="text-muted">Belum ada riwayat</p>
+                              </div>
+                            </div>
+
+                          </div>
+                        </div>
+                        <div class="modal-footer border-top-0">
+                          <div>
+                            <!-- Single Export Button (in each row's action column) -->
+                            <button class="btn btn-sm exportPDF rounded-pill" data-id="${request.id}" title="Export Detail">
+                              <i class="fas fa-download"></i> download
+                            </button>
+                          </div>
+                          <div>
+                            <button type="button" class="btn btn-outline-secondary rounded-pill" data-bs-dismiss="modal">
+                              <i class="fas fa-times me-1"></i> Tutup
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- content-wrapper ends -->
+          <!-- partial:../../partials/_footer.html -->
+          <footer class="footer">
+            <div class="d-sm-flex justify-content-center justify-content-sm-between">
+              <span class="text-muted text-center text-sm-left d-block d-sm-inline-block">
+                © 2025 <a href="#" target="_blank">IT Internship Team KAI WISATA</a>. All rights reserved.
+              </span>
+              <span class="float-none float-sm-right d-block mt-1 mt-sm-0 text-center">
+                Dibuat dengan <i class="mdi mdi-heart text-danger"></i> Developed by NaCeh
+              </span>
+            </div>
+          </footer>
+        <!-- partial -->
+        </div>
+        <!-- main-panel ends -->
+      </div>
+      <!-- page-body-wrapper ends -->
+    </div>
+    <!-- container-scroller -->
+    <!-- Bootstrap Bundle (isi Popper.js + Modal v5) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Plugin dan helper -->
+    <script src="../../assets/vendors/js/vendor.bundle.base.js"></script>
+    <script src="../../assets/js/off-canvas.js"></script>
+    <script src="../../assets/js/misc.js"></script>
+    <script src="../../assets/js/todolist.js"></script>
+    <script src="../../assets/js/jquery.cookie.js"></script>
+
+    <!-- XLSX & PDF (gunakan salah satu versi saja untuk XLSX) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- buat report
+    script src="../../assets/js/excel.js"></script-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- Script kustom -->
+    <script src="../../assets/js/session_check.js"></script>
+    <script src="../../assets/js/profile.js"></script>
+    <script src="../../assets/js/request.js"></script>
+    <!-- End custom js for this page -->
+  </body>
+</html>

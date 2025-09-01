@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentication</title>
+    <link rel="stylesheet" href="../kawisataA/auth/auth.css">
+</head>
+<body>
+    <div class="container" id="container">
+        <div class="form-container login-container">
+            <form action="../kawisataA/auth/auth.php" method="post">
+                <h1>Login</h1>
+                <div id="error-container" class="error-message" style="display: none;"></div>
+                <input type="text" placeholder="NIPP" class="form-control" id="nipp" name="nipp" required>
+                <input type="password" placeholder="Password" class="form-control" id="password" name="password" required>
+                <div class="content">
+                    <div class="checkbox">
+                        <input type="checkbox" name="checkbox" id="checkbox">
+                        <label for="checkbox">Remember me</label>
+                    </div>
+                </div>
+                <button type="submit" name="login" id="login">Login</button>
+                <div class="social-container"></div>
+            </form>
+        </div>
+        <div class="overlay-container">
+            <div class="overlay">
+                <div class="overlay-panel overlay-right">
+                    <h1 class="title">Hai,<br>KAWISupport!</h1>
+                    <p>Login dengan akun Anda. Kendala? Hubungi admin ya!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src ="../kawisataA/auth/auth.js"> </script>
+</body>
+</html>
